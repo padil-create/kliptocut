@@ -67,7 +67,7 @@ tl.addEventListener('touchstart',()=>{if(playing&&!exporting)pause()},{passive:t
 function sizeSp(){document.querySelectorAll('.sp').forEach(s=>s.style.width=tl.clientWidth/2+'px')}
 window.onresize=sizeSp;
 let CE=[],TE=[],TR={},TLD=null,CSEL=false,RLE=null,RK='',ADDB=null,capOn=false,CAPR=null,CAPL='',CAPM='Xenova/whisper-base',CAPS='',KFL=false;
-function kfm(d,o,base){if(!d||!o.kf)return;o.kf.forEach(a=>{const m=document.createElement('b');m.className='kfm';m.style.left=a.t*PPS-7+'px';m.onclick=e=>{e.stopPropagation();pause();seekTo(base+a.t)};d.append(m)})}
+function kfm(d,o,base){if(!d||!o.kf)return;o.kf.forEach(a=>{const m=document.createElement('b');m.className='kfm';m._t=a.t;m.style.left=a.t*PPS-7+'px';m.onclick=e=>{e.stopPropagation();pause();seekTo(base+a.t)};d.append(m)})}
 function fillRuler(){if(!RLE)return;const T=total(),key=PPS+'|'+Math.ceil(T);if(key===RK)return;RK=key;RLE.textContent='';const st=[1,2,5,10,15,30,60,120,300].find(s=>s*PPS>=64)||600,f2=n=>String(n).padStart(2,'0');
   for(let x=0;x<=T+st;x+=st){const e=document.createElement('i');e.style.left=x*PPS+'px';e.textContent=f2(Math.floor(x/60))+':'+f2(Math.floor(x%60));RLE.append(e)}}
 const ktOf=(o,k)=>k==='t'?t-o.s:t-(starts()[clips.indexOf(o)]||0),kk=()=>SO&&SO.k==='t'?'t':'v';
@@ -347,9 +347,10 @@ function muteUI(){const b=document.querySelector('#thd .thb');if(b){b.classList.
 $('#rs').onclick=()=>dlg('settings');
 setInterval(()=>{const k=kfOn();if(k!==KFL){KFL=k;hl()}const rs=$('#rs');if(rs&&rs.dataset.v!=RES){rs.dataset.v=RES;rs.textContent=RES+'p ▾'}},200);
 let pz=null;const pdist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)||1;
-tl.addEventListener('touchstart',e=>{pz=e.touches.length===2?{d:pdist(e),p:PPS,raf:0}:null},{passive:true});
-tl.addEventListener('touchmove',e=>{if(e.touches.length!==2||!pz)return;e.preventDefault();const n=Math.max(8,Math.min(240,pz.p*pdist(e)/pz.d));if(pz.raf)return;pz.raf=requestAnimationFrame(()=>{if(!pz)return;pz.raf=0;const tt=t;PPS=n;renderTL();tl.scrollLeft=tt*PPS})},{passive:false});
-tl.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});tl.addEventListener('touchcancel',()=>{pz=null});
+function applyZoom(){RK='';layoutTL();clips.forEach((c,i)=>{if(CE[i]&&c.url)strip(CE[i],c)});lane.querySelectorAll('.kfm').forEach(m=>{m.style.left=m._t*PPS-7+'px'})}
+tl.addEventListener('touchstart',e=>{if(e.touches.length===2){pz={d:pdist(e),p:PPS,n:PPS,raf:0};tl.style.overflowX='hidden'}else pz=null},{passive:true});
+tl.addEventListener('touchmove',e=>{if(e.touches.length!==2||!pz)return;e.preventDefault();pz.n=Math.max(8,Math.min(240,pz.p*pdist(e)/pz.d));if(pz.raf)return;pz.raf=requestAnimationFrame(()=>{if(!pz)return;pz.raf=0;const tt=t;PPS=pz.n;applyZoom();tl.scrollLeft=tt*PPS})},{passive:false});
+const pzEnd=e=>{if(e.touches.length<2){pz=null;tl.style.overflowX=''}};tl.addEventListener('touchend',pzEnd);tl.addEventListener('touchcancel',pzEnd);
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
 function ur(){ub.style.opacity=HS.length?1:.4;rb.style.opacity=RS.length?1:.4}ur();
 const TB=[],P=new Map();let GD={},TAP=null;cv.style.touchAction='none';

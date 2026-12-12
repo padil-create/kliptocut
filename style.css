@@ -280,3 +280,8 @@ html,body{height:100dvh}
 .pbody{flex:1 1 auto;min-height:0}
 .pbody>*,.tc>*{flex-shrink:0}
 .phd{flex:none}
+
+/*cubit timeline bisa dimulai dari atas kotak*/
+.clip,.txt{touch-action:pan-x pan-y}
+.txt.sel{touch-action:none}
+.fstrip,.fstrip i,.ruler,.ruler i{pointer-events:none}
