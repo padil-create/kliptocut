@@ -285,3 +285,9 @@ html,body{height:100dvh}
 .clip,.txt{touch-action:pan-x pan-y}
 .txt.sel{touch-action:none}
 .fstrip,.fstrip i,.ruler,.ruler i{pointer-events:none}
+
+/*keyframe di baris kontrol, tombol tambah melayang*/
+.bar .bl{display:flex;gap:8px;align-items:center}
+.bar .chip.dim{opacity:.4}
+.bar .chip.on{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--on);border-color:transparent}
+.tlw>.addb{position:absolute;left:auto;right:10px;top:32px;z-index:6;box-shadow:0 8px 20px -8px #000}
